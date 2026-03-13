@@ -1,0 +1,788 @@
+Uno Platform App (C#)
+Author: Uno Platform
+Description: Solution template for creating a multi-platform C# & XAML application targeting Android, iOS, WebAssembly, Skia Desktop Windows, macOS, Linux (X11/Framebuffer) and Windows App SDK.
+
+Usage:
+  dotnet new unoapp [options] [template options]
+
+Options:
+  -n,         The name 
+  --name      for the 
+  <name>      output 
+              being 
+              created. 
+              If no 
+              name is 
+              specified,
+               the name 
+              of the 
+              output 
+              directory 
+              is used.
+  -o,         Location 
+  --output    to place 
+  <output>    the 
+              generated 
+              output.
+  --dry-run   Displays 
+              a summary 
+              of what 
+              would 
+              happen if 
+              the given 
+              command 
+              line were 
+              run if it 
+              would 
+              result in 
+              a 
+              template 
+              creation. 
+              [default: 
+              False]
+  --force     Forces 
+              content 
+              to be 
+              generated 
+              even if 
+              it would 
+              change 
+              existing 
+              files. 
+              [default: 
+              False]
+  --no-updat  Disables 
+  e-check     checking 
+              for the 
+              template 
+              package 
+              updates 
+              when 
+              instantiat
+              ing a 
+              template. 
+              [default: 
+              False]
+  --project   The 
+  <project>   project 
+              that 
+              should be 
+              used for 
+              context 
+              evaluation
+              .
+  -lang,      Specifies 
+  --language  the 
+   <C#>       template 
+              language 
+              to 
+              instantiat
+              e.
+  --type      Specifies 
+  <solution>  the 
+              template 
+              type to 
+              instantiat
+              e.
+
+Template options:
+  -preset     Selects 
+  <choice>    whether 
+              to use 
+              the 
+              recommende
+              d or 
+              blank app 
+              defaults 
+              for the 
+              template
+              Type: 
+              choice
+  
+              recommende
+              d  
+              Recommende
+              d set of 
+              options 
+              to create 
+              a 
+              production
+              -ready 
+              app 
+              targeting 
+              multiple 
+              platforms
+                blank   
+  
+              Smallest 
+              set of 
+              options, 
+              with no 
+              extra 
+              dependenci
+              es, to 
+              create an 
+              app 
+              targeting 
+              multiple 
+              platforms
+              Default: 
+              blank
+  -id,        The 
+  --app-id    applicatio
+  <app-id>    n 
+              identifier
+               (e.g. 
+              com.mycomp
+              any.myapp)
+              .
+              Type: 
+              string
+  -pub,       This sets 
+  --publishe  the 
+  r           Identity 
+  <publisher  Publisher 
+  >           of the 
+              Package.ap
+              pxmanifest
+               file. 
+              This 
+              should 
+              match the 
+              subject 
+              of the 
+              signing 
+              certificat
+              e and 
+              will be 
+              used for 
+              the 
+              default 
+              developmen
+              t 
+              certificat
+              e. (e.g. 
+              O=Uno 
+              Platform)
+              Type: 
+              string
+  -tfm        Select 
+  <choice>    the .NET 
+              version 
+              of your 
+              solution
+              Type: 
+              choice
+                net9.0  
+               Target 
+              .NET 9.0 
+              (Standard 
+              Term 
+              Support)
+                net10.0 
+               Target 
+              .NET 10.0
+              Default: 
+              net10.0
+  -presentat  Select 
+  ion         the 
+  <choice>    design 
+              pattern 
+              for your 
+              applicatio
+              n
+              Type: 
+              choice
+                none  
+              No 
+              additional
+  
+              presentati
+              on 
+              framework
+                mvvm  
+              Use the 
+              Model-View
+              -ViewModel
+               (MVVM) 
+              design 
+              pattern
+                mvux  
+              Use the 
+              Model-View
+              -Update 
+              eXtended 
+              (MVUX) 
+              design 
+              pattern
+  -markup     How would 
+  <choice>    you like 
+              to code 
+              your UI
+              Type: 
+              choice
+                xaml    
+              Use XAML 
+              for the 
+              UI
+                csharp  
+              Use C# 
+              Markup 
+              for the 
+              UI
+              Default: 
+              xaml
+  -theme,     Selects 
+  --app-them  the theme 
+  e           design 
+  <choice>    system 
+              for the 
+              applicatio
+              n.
+              Type: 
+              choice
+  
+              material  
+               Use the 
+              Material 
+              design 
+              theme
+                fluent  
+                 Use 
+              the 
+              Fluent 
+              design 
+              theme
+  
+              cupertino 
+               Use the 
+              Cupertino 
+              design 
+              theme
+  -platforms  What 
+   <choice>   platforms 
+              would you 
+              like to 
+              target 
+              (separate 
+              multiple 
+              values 
+              with a 
+              space)
+              Type: 
+              choice
+                android 
+               Enables 
+              the 
+              Android 
+              target 
+              platform
+                ios     
+               Enables 
+              the iOS 
+              target 
+              platform
+                wasm    
+               Enables 
+              the 
+              WebAssembl
+              y target 
+              platform
+                desktop 
+               Enables 
+              Skia 
+              Desktop 
+              Windows, 
+              macOS, 
+              Linux 
+              (X11/Frame
+              buffer)
+                windows 
+               Enables 
+              the 
+              Windows 
+              target 
+              platform 
+              using 
+              WinAppSDK 
+              (WinUI 3)
+              Multiple 
+              values 
+              are 
+              allowed: 
+              True
+              Default: 
+              android|io
+              s|wasm|des
+              ktop
+  -tests      Decide on 
+  <choice>    a testing 
+              strategy
+              Type: 
+              choice
+                none  
+              Disable 
+              testing
+                unit  
+              Include a 
+              project 
+              for 
+              authoring 
+              traditiona
+              l unit 
+              tests
+                ui    
+              Include a 
+              project 
+              for 
+              authoring 
+              UI tests 
+              using the 
+              Uno.UITest
+  
+              framework
+              Multiple 
+              values 
+              are 
+              allowed: 
+              True
+  -renderer   Controls 
+  <choice>    the 
+              renderer 
+              used for 
+              iOS, 
+              Android, 
+              and 
+              WebAssembl
+              y targets
+              Type: 
+              choice
+                skia    
+              Use Skia 
+              based 
+              rendering 
+              for 
+              mobile 
+              and web
+                native  
+              Use 
+              native 
+              APIs 
+              based 
+              renderer
+              Default: 
+              skia
+  -server     Includes 
+              a Server 
+              project 
+              for an 
+              API & 
+              host for 
+              the 
+              WebAssembl
+              y project
+              Type: bool
+              Default: 
+              false
+  -toolkit    Includes 
+              Uno.Toolki
+              t for 
+              additional
+               controls 
+              and 
+              helper 
+              classes
+              Type: bool
+              Default: 
+              False
+  -di,        Use 
+  --dependen  dependency
+  cy-injecti
+  on          injection 
+              for 
+              registerin
+              g and 
+              accessing 
+              services
+              Type: bool
+              Default: 
+              False
+  -config,    Load 
+  --configur  configurat
+  ation       ion 
+              informatio
+              n from 
+              appsetting
+              s.json
+              Type: bool
+              Default: 
+              False
+  -http,      Configure 
+  --use-http  HTTP 
+   <choice>   support 
+              in the 
+              applicatio
+              n
+              Type: 
+              choice
+                none   
+              .NET SDK 
+              Only
+                basic  
+              Enable 
+              configurat
+              ion of 
+              native 
+              HTTP 
+              handlers 
+              and 
+              registrati
+              on of 
+              basic 
+              endpoints
+                refit  
+              Include 
+              Refit 
+              support
+                kiota  
+              Include 
+              Kiota 
+              support
+  -loc,       Configures
+  --localiza   support 
+  tion        for 
+              localizing
+  
+              resources 
+              throughout
+               the 
+              applicatio
+              n
+              Type: bool
+              Default: 
+              False
+  -cultures   Adds 
+  <choice>    support 
+              for 
+              additional
+               locales
+              Type: 
+              choice
+                ar      
+               Arabic
+                cs      
+               Czech
+                da      
+               Danish
+                nl      
+               Dutch
+                fr      
+               French
+                de      
+               German
+                es      
+               Spanish
+                it      
+               Italian
+                ja      
+               Japanese
+                ko      
+               Korean
+                pt-BR   
+  
+              Portuguese
+               (Brazil)
+                ru      
+               Russian
+                sv      
+               Swedish
+                tr      
+               Turkish
+                uk      
+  
+              Ukrainian
+                vi      
+  
+              Vietnamese
+                zh-Hans 
+               Chinese 
+              (Simplifie
+              d)
+                zh-Hant 
+               Chinese 
+              (Tradition
+              al)
+              Multiple 
+              values 
+              are 
+              allowed: 
+              True
+              Default: 
+              es|fr|pt-B
+              R
+  -log,       Configures
+  --logging    logging 
+  <choice>    support 
+              in the 
+              applicatio
+              n
+              Type: 
+              choice
+                none    
+               Debug 
+              Logging 
+              for the 
+              Applicatio
+              n 
+              Framework 
+              to the 
+              Console
+                default 
+               Logging 
+              is 
+              accessible
+               via 
+              dependency
+  
+              injection 
+              and 
+              writes 
+              output to 
+              Console
+                serilog 
+               Logging 
+              is 
+              accessible
+               via 
+              dependency
+  
+              injection 
+              and uses 
+              Serilog
+  -nav,       Configures
+  --navigati
+  on          navigation
+  <choice>     in the 
+              applicatio
+              n
+              Type: 
+              choice
+                regions 
+               Uses 
+              Uno.Extens
+              ions.Navig
+              ation to 
+              navigate 
+              using 
+              regions
+                blank   
+               Provides 
+              Blank App 
+              experience
+               with 
+              default 
+              WinUI 
+              Frame 
+              Navigation
+  -auth,      Configures
+  --authenti
+  cation      authentica
+  <choice>    tion 
+              support 
+              in the 
+              applicatio
+              n
+              Type: 
+              choice
+                none    
+              No 
+              authentica
+              tion
+                custom  
+              Applicatio
+              n uses 
+              custom 
+              logic to 
+              authentica
+              te user
+                msal    
+              Applicatio
+              n uses 
+              MSAL to 
+              authentica
+              te user
+                oidc    
+              Applicatio
+              n uses 
+              OpenID 
+              Connect 
+              to 
+              authentica
+              te user
+                Web     
+              Applicatio
+              n uses 
+              web based 
+              authentica
+              tion to 
+              authentica
+              te user
+              Default: 
+              none
+  -theme-ser  Include 
+  vice        theme 
+              service 
+              for 
+              switching 
+              between 
+              Dark, 
+              Light and 
+              System 
+              themes
+              Type: bool
+              Default: 
+              False
+  -svg        Include 
+              Uno.WinUI.
+              Svg for 
+              SVG 
+              support
+              Type: bool
+              Default: 
+              false
+  -lottie     Include 
+              Uno.WinUI.
+              Lottie 
+              for 
+              Lottie 
+              support
+              Type: bool
+              Default: 
+              false
+  -dsp        Import a 
+              Uno DSP 
+              theme 
+              file to 
+              override 
+              Material 
+              colors
+              Type: bool
+              Default: 
+              False
+  -ci,        Configures
+  --continuo
+  us-integra  continuous
+  tion 
+  <choice>    integratio
+              n support 
+              for the 
+              solution
+              Type: 
+              choice
+                none    
+              No 
+              continuous
+  
+              integratio
+              n files 
+              generated
+                azure   
+              Continuous
+  
+              integratio
+              n files 
+              generated 
+              for Azure 
+              Pipelines
+                github  
+              Continuous
+  
+              integratio
+              n files 
+              generated 
+              for 
+              GitHub 
+              Actions
+              Default: 
+              none
+  -branch,    The name 
+  --default-  of the 
+  branch-nam  default 
+  e           branch 
+  <default-b  for the 
+  ranch-name  repository
+  >           Type: text
+              Default: 
+              main
+  -vscode     Sets up 
+              Visual 
+              Studio 
+              Code 
+              Debugging 
+              for 
+              WebAssembl
+              y and 
+              Skia 
+              Desktop
+              Type: bool
+              Default: 
+              true
+  -rider      Sets up 
+              Rider 
+              support 
+              for the 
+              solution
+              Type: bool
+              Default: 
+              true
+  -pwa,       Includes 
+  --wasm-pwa  a 
+  -manifest   manifest 
+              in the 
+              WebAssembl
+              y project 
+              to make 
+              the 
+              applicatio
+              n a PWA
+              Type: bool
+              Default: 
+              true
+  -maui,      Configures
+  --maui-emb
+  edding      applicatio
+              n to 
+              embed 
+              .NET MAUI 
+              controls
+              Type: bool
+              Default: 
+              false
+  -media,     Configures
+  --media-el
+  ement       applicatio
+              n to 
+              bundle 
+              native 
+              assets 
+              required 
+              for the 
+              MediaPlaye
+              rElement
+              Type: bool
+              Default: 
+              false
+  -skip,      If 
+  --skip-res  specified,
+  tore         skips 
+              the 
+              automatic 
+              restore 
+              of the 
+              project 
+              on 
+              create.
+              Type: bool
+              Default: 
+              false
+

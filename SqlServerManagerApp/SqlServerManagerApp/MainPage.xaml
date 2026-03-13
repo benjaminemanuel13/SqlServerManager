@@ -1,0 +1,88 @@
+<Page x:Class="SqlServerManagerApp.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:SqlServerManagerApp"
+      xmlns:vm="using:SqlServerManagerApp.ViewModels"
+      xmlns:models="using:SqlServerManagerApp.Models"
+      Background="{ThemeResource BackgroundBrush}">
+
+    <Page.Resources>
+        <local:TypeToVisibilityConverter x:Key="TypeToVisibilityConverter" />
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="10">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Server:" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding Server, Mode=TwoWay}" Width="150" PlaceholderText="Server name"/>
+                <TextBlock Text="User:" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding Username, Mode=TwoWay}" Width="150" PlaceholderText="Optional (Integrated)"/>
+                <TextBlock Text="Password:" VerticalAlignment="Center"/>
+                <PasswordBox Password="{Binding Password, Mode=TwoWay}" Width="150" PlaceholderText="Optional"/>
+                <Button Content="Connect" Command="{Binding ConnectCommand}" />
+                <Button Content="Load Script" Command="{Binding LoadScriptCommand}" />
+                <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Margin="10,0" Foreground="Gray"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- TreeView -->
+            <Grid Grid.Column="0">
+                <TreeView x:Name="DbTreeView" ItemsSource="{Binding Databases}" Expanding="DbTreeView_Expanding">
+                    <TreeView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:TreeNodeViewModel">
+                            <TreeViewItem ItemsSource="{Binding Children}" IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
+                                <Grid>
+                                    <TextBlock Text="{Binding Name}"/>
+                                    <Grid.ContextFlyout>
+                                        <MenuFlyout>
+                                            <MenuFlyoutItem Text="Add Table" 
+                                                          Command="{Binding AddTableCommand}" 
+                                                          Visibility="{Binding SourceItem.Type, Converter={StaticResource TypeToVisibilityConverter}, ConverterParameter=TablesFolder}"/>
+                                            <MenuFlyoutItem Text="Add Procedure" 
+                                                          Command="{Binding AddStoredProcedureCommand}"
+                                                          Visibility="{Binding SourceItem.Type, Converter={StaticResource TypeToVisibilityConverter}, ConverterParameter=StoredProceduresFolder}"/>
+                                            <MenuFlyoutItem Text="Edit" 
+                                                          Command="{Binding EditItemCommand}"
+                                                          Visibility="{Binding SourceItem.Type, Converter={StaticResource TypeToVisibilityConverter}, ConverterParameter=Item}"/>
+                                        </MenuFlyout>
+                                    </Grid.ContextFlyout>
+                                </Grid>
+                            </TreeViewItem>
+                        </DataTemplate>
+                    </TreeView.ItemTemplate>
+                </TreeView>
+            </Grid>
+
+            <!-- Splitter Alternative (Static Border) -->
+            <Border Grid.Column="1" Width="1" Background="LightGray" HorizontalAlignment="Center"/>
+
+            <!-- Editor -->
+            <Grid Grid.Column="2" Padding="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                    <TextBlock Text="{Binding EditorTitle}" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Button Content="Execute" Command="{Binding ExecuteScriptCommand}" />
+                </StackPanel>
+                
+                <TextBox Grid.Row="1" Text="{Binding EditorContent, Mode=TwoWay}" 
+                         AcceptsReturn="True" TextWrapping="NoWrap" 
+                         FontFamily="Consolas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>
